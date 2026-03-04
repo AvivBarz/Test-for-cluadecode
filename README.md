@@ -175,6 +175,51 @@ If your sheet has a different layout, edit the `COLUMNS` object in `src/sheets.j
 
 ---
 
+## Figma → Google Slides Exporter
+
+`scripts/figma-to-slides.js` reads a Figma file via the Figma REST API and
+creates a matching Google Slides presentation via the Google Slides API.
+
+### Required env vars
+
+```env
+FIGMA_ACCESS_TOKEN=figd_xxxxxxxxxxxx   # Figma personal access token
+# Google auth (same service account used for Sheets, but needs Slides scope)
+GOOGLE_SERVICE_ACCOUNT_JSON='{"type":"service_account",...}'
+```
+
+### Optional env vars
+
+```env
+FIGMA_FILE_KEY=s8y7RltpJ4ITyfMZDGd4ks   # default: Metacentric deck
+FIGMA_NODE_ID=15-256                      # default: starting node
+SLIDES_TITLE="My Presentation"            # default: Metacentric Slide Deck (from Figma)
+```
+
+### Getting a Figma access token
+
+1. Go to Figma → Account Settings → Personal access tokens → **Generate new token**
+2. Copy the token and set it as `FIGMA_ACCESS_TOKEN` in your `.env`
+
+### Enable the Google Slides API
+
+In Google Cloud Console, go to **APIs & Services → Enable APIs** and enable
+**Google Slides API** for the same project used for Sheets.
+
+### Run
+
+```bash
+node scripts/figma-to-slides.js
+```
+
+The script prints the new presentation URL when done, e.g.:
+
+```
+[DONE] Open it at: https://docs.google.com/presentation/d/<ID>/edit
+```
+
+---
+
 ## Troubleshooting
 
 | Problem | Fix |
