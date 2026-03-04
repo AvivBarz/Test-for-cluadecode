@@ -1,4 +1,5 @@
 const { addLead, findLead, updateLead, getPipelineSummary, STAGES } = require("./sheets");
+const { handleDefenseCommand, isDefenseCommand } = require("./defense/commands");
 
 // ──────────────────────────────────────────────
 // Help text
@@ -186,8 +187,14 @@ async function handleCommand(text) {
     return `*Found ${matches.length} result(s):*\n\n${results}${suffix}`;
   }
 
+  // ── Defense pipeline commands ──
+  if (isDefenseCommand(trimmed)) {
+    const defenseReply = await handleDefenseCommand(trimmed);
+    if (defenseReply !== null) return defenseReply;
+  }
+
   // ── Unknown command ──
-  return `Didn't recognize that command. Type \`help\` to see available commands.`;
+  return `Didn't recognize that command.\nType \`help\` for deal-flow commands or \`defense help\` for the defense pipeline.`;
 }
 
 module.exports = { handleCommand };
